@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f6ef">
+<title>ЗЕЛЁНАЯ ЖИЗНЬ — Начни менять мир с себя</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#203b2c;--green:#477b52;--lime:#c8df9b;--cream:#f5f6ef;--muted:#66766a}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;position:fixed;inset:0 0 auto;z-index:20;background:#f5f6efeb;backdrop-filter:blur(14px);border-bottom:1px solid #dfe6d9}
+.logo{font:800 21px Manrope,sans-serif;letter-spacing:-1px;display:flex;align-items:center;gap:9px}
+.logo-mark{width:34px;height:34px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:19px}
+nav{display:flex;gap:29px;font-size:13px;font-weight:600;color:#526455}
+nav a:hover{color:#8aa75b}
+.menu{display:none;border:0;background:none;font-size:25px;color:var(--ink)}
+section{min-height:100vh;padding:125px 9% 85px;display:flex;flex-direction:column;justify-content:center;scroll-margin-top:70px}
+.hero{position:relative;overflow:hidden;color:white;background:linear-gradient(90deg,rgba(16,43,27,.88),rgba(16,43,27,.48) 54%,rgba(16,43,27,.08)),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #ffffff35;border-radius:50%;right:-100px;bottom:-220px;box-shadow:0 0 0 55px #ffffff0b,0 0 0 110px #ffffff08}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:#c9e6a7;margin-bottom:24px}
+.hero h1{font:800 clamp(48px,7vw,91px)/1.04 Manrope,sans-serif;letter-spacing:-4px;max-width:760px}
+.hero p{font-size:18px;line-height:1.75;color:#e5eee4;max-width:510px;margin:27px 0 35px}
+.btn{display:inline-flex;align-items:center;gap:13px;background:#c9df9c;color:#213d2c;padding:16px 23px;border-radius:50px;font-weight:700;font-size:14px;border:0;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-3px);background:#d9ecb6;box-shadow:0 12px 25px #152b1d30}
+.hero-note{position:absolute;bottom:40px;right:9%;font-size:12px;color:#e4eee2;letter-spacing:1px}
+.section-tag{color:var(--green);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:18px}
+h2{font:800 clamp(34px,4.4vw,57px)/1.12 Manrope,sans-serif;letter-spacing:-2px;max-width:760px}
+.lead{font-size:17px;line-height:1.8;color:var(--muted);max-width:680px;margin-top:22px}
+.about{background:#edf1e7;position:relative}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:8%;align-items:center}
+.about-photo{height:440px;border-radius:24px;background:url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=85') center/cover;position:relative}
+.photo-label{position:absolute;left:-25px;bottom:25px;background:#fff;padding:19px 22px;border-radius:15px;box-shadow:0 12px 35px #233c251a;font-weight:700}
+.photo-label small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.stats{display:flex;gap:35px;margin-top:34px}
+.stat strong{font:800 32px Manrope;color:var(--green);display:block}
+.stat span{font-size:12px;color:var(--muted)}
+.directions{background:#f8f8f3}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:40px}
+.section-head .lead{max-width:330px;margin:0;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border:1px solid #e8ece3;border-radius:22px;padding:30px;min-height:275px;transition:.3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px #203b2c12}
+.card-icon{width:55px;height:55px;border-radius:17px;background:#edf3e6;display:grid;place-items:center;font-size:27px;margin-bottom:27px}
+.card h3{font:700 21px Manrope;margin-bottom:13px}
+.card p{font-size:14px;line-height:1.75;color:var(--muted)}
+.card-num{font-size:11px;color:#9aa99a;letter-spacing:2px;margin-top:24px}
+.tips{background:#dfe9d9}
+.tips-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:9%;align-items:start}
+.tips-intro{position:sticky;top:125px}
+.tip-list{display:grid;gap:13px}
+.tip{display:flex;gap:19px;align-items:flex-start;padding:22px 24px;background:#ffffffc9;border:1px solid #ffffff;border-radius:17px}
+.tip-num{font:800 14px Manrope;color:#78966b;padding-top:3px}
+.tip h3{font:700 17px Manrope;margin-bottom:6px}
+.tip p{font-size:13px;line-height:1.65;color:var(--muted)}
+.quote{background:#294d36;color:white;text-align:center;align-items:center;position:relative;overflow:hidden}
+.quote:before,.quote:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:420px;height:420px}
+.quote:before{left:-240px;top:-150px}.quote:after{right:-230px;bottom:-210px}
+.quote blockquote{font:700 clamp(30px,5vw,62px)/1.2 Manrope;letter-spacing:-2px;max-width:900px;position:relative;z-index:1}
+.quote .section-tag{color:#c9df9c}
+.quote p{color:#d5e1d5;margin:25px 0 32px;line-height:1.7;position:relative;z-index:1}
+.contacts{background:#f5f6ef;align-items:center;text-align:center}
+.contacts h2{max-width:700px}
+.contacts .lead{max-width:550px;margin-bottom:32px}
+.contact-form{width:min(100%,520px);display:grid;gap:13px;text-align:left}
+input,textarea{width:100%;padding:16px 18px;border:1px solid #dce4d8;border-radius:13px;background:white;font:14px 'DM Sans';outline:none;color:var(--ink)}
+input:focus,textarea:focus{border-color:#7c9f75;box-shadow:0 0 0 3px #7c9f751a}
+textarea{min-height:120px;resize:vertical}
+.contact-form .btn{justify-content:center}
+#form-message{font-size:13px;color:var(--green);min-height:18px;text-align:center}
+footer{padding:27px 9%;background:#193323;color:#dce7dc;display:flex;justify-content:space-between;gap:20px;font-size:12px}
+footer span:last-child{color:#a9bea9}
+@media(max-width:850px){header{padding:0 5%}nav{gap:14px}.about-grid,.tips-layout{grid-template-columns:1fr}.about-photo{height:340px;margin:25px 0 0 20px}.tips-intro{position:static}.section-head{display:block}.section-head .lead{margin-top:15px}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){header{height:68px}.menu{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);padding:20px 6%;flex-direction:column;border-bottom:1px solid #dfe6d9}nav.open{display:flex}nav a{padding:7px 0}.logo{font-size:18px}section{padding:105px 7% 70px}.hero h1{letter-spacing:-2px}.hero p{font-size:16px}.hero-note{display:none}.cards{grid-template-columns:1fr}.stats{gap:22px}.stat strong{font-size:27px}.photo-label{left:-12px}.quote blockquote{letter-spacing:-1px}footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home"><span class="logo-mark">✳</span> ЗЕЛЁНАЯ ЖИЗНЬ</a>
+  <button class="menu" aria-label="Открыть меню" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <nav>
+    <a href="#home">Главная</a><a href="#about">О проекте</a><a href="#directions">Направления</a><a href="#tips">Советы</a><a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">Осознанная жизнь · Чистое будущее</div>
+  <h1>Начни менять мир<br>с себя.</h1>
+  <p>Экологичный образ жизни — это не глобальный подвиг, а маленькие привычки, которые каждый день делают планету лучше.</p>
+  <a class="btn" href="#about">Открыть для себя <span>↗</span></a>
+  <div class="hero-note">МЕНЬШЕ СЛЕДА · БОЛЬШЕ ЖИЗНИ</div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-tag">01 / О проекте</div>
+      <h2>Забота о природе начинается с простого.</h2>
+      <p class="lead">ЗЕЛЁНАЯ ЖИЗНЬ — пространство идей для тех, кто хочет жить осознаннее. Мы собираем понятные советы, вдохновляем на полезные привычки и напоминаем: у каждого из нас есть возможность влиять на окружающий мир.</p>
+      <div class="stats">
+        <div class="stat"><strong>01</strong><span>маленький шаг</span></div>
+        <div class="stat"><strong>∞</strong><span>возможностей</span></div>
+        <div class="stat"><strong>🌱</strong><span>общее будущее</span></div>
+      </div>
+    </div>
+    <div class="about-photo"><div class="photo-label">Природа — наш общий дом<small>Сохраним её вместе</small></div></div>
+  </div>
+</section>
+
+<section class="directions" id="directions">
+  <div class="section-tag">02 / Наши направления</div>
+  <div class="section-head"><h2>Три шага к более зелёному миру.</h2><p class="lead">Выбери то, с чего тебе хочется начать. Даже одно действие имеет значение.</p></div>
+  <div class="cards">
+    <article class="card"><div class="card-icon">♻️</div><h3>Разумное потребление</h3><p>Покупай обдуманно, выбирай вещи с долгим сроком службы и сортируй отходы там, где это доступно.</p><div class="card-num">01 — МЕНЬШЕ ПОТРЕБЛЕНИЯ</div></article>
+    <article class="card"><div class="card-icon">💧</div><h3>Бережём ресурсы</h3><p>Экономь воду и электричество, выключай ненужный свет и используй ресурсы без лишних затрат.</p><div class="card-num">02 — БЕРЕЖЁМ РЕСУРСЫ</div></article>
+    <article class="card"><div class="card-icon">🌳</div><h3>Любовь к природе</h3><p>Оставляй места отдыха чистыми, заботься о зелёных зонах и поддерживай местные экологические инициативы.</p><div class="card-num">03 — ЗАБОТА О ПРИРОДЕ</div></article>
+  </div>
+</section>
+
+<section class="tips" id="tips">
+  <div class="tips-layout">
+    <div class="tips-intro"><div class="section-tag">03 / Каждый день</div><h2>Привычки, которые работают.</h2><p class="lead">Не нужно менять всё сразу. Выбери один совет и постепенно сделай его частью своей жизни.</p></div>
+    <div class="tip-list">
+      <article class="tip"><span class="tip-num">01</span><div><h3>Возьми многоразовую сумку</h3><p>Держи её рядом с ключами или в рюкзаке, чтобы не забывать в магазине.</p></div></article>
+      <article class="tip"><span class="tip-num">02</span><div><h3>Выключай свет</h3><p>Выходя из комнаты, выключай освещение и отключай ненужные приборы.</p></div></article>
+      <article class="tip"><span class="tip-num">03</span><div><h3>Выбирай прогулку</h3><p>Для коротких расстояний, если это безопасно и удобно, попробуй пройтись пешком или поехать на велосипеде.</p></div></article>
+      <article class="tip"><span class="tip-num">04</span><div><h3>Планируй покупки</h3><p>Список покупок помогает избежать лишних вещей и пищевых отходов.</p></div></article>
+      <article class="tip"><span class="tip-num">05</span><div><h3>Оставляй природу чистой</h3><p>Уноси мусор с собой и пользуйся подходящими контейнерами для отходов.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="section-tag">04 / Наша философия</div>
+  <blockquote>«Будущее планеты складывается из решений, которые мы принимаем сегодня».</blockquote>
+  <p>Начни с малого. Продолжай каждый день.<br>И вдохновляй своим примером.</p>
+  <a class="btn" href="#contacts">Присоединиться <span>↗</span></a>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="section-tag">05 / Будем на связи</div>
+  <h2>У природы есть будущее. Давай создадим его вместе.</h2>
+  <p class="lead">Есть идея, предложение или желание поделиться своим экологичным советом? Напиши нам.</p>
+  <form class="contact-form" onsubmit="sendForm(event)">
+    <input type="text" name="name" placeholder="Твоё имя" required>
+    <input type="email" name="email" placeholder="Электронная почта" required>
+    <textarea name="message" placeholder="Твоё сообщение..." required></textarea>
+    <button class="btn" type="submit">Отправить сообщение ↗</button>
+    <div id="form-message" aria-live="polite"></div>
+  </form>
+</section>
+</main>
+<footer><span>✳ ЗЕЛЁНАЯ ЖИЗНЬ</span><span>Учимся заботиться о планете — каждый день.</span><span>© 2026 ЗЕЛЁНАЯ ЖИЗНЬ</span></footer>
+<script>
+function sendForm(event){
+  event.preventDefault();
+  document.getElementById('form-message').textContent='Спасибо! Форма заполнена. Это демонстрационный сайт — сообщение не отправлено на сервер.';
+  event.target.reset();
+}
+document.querySelectorAll('nav a').forEach(link=>link.addEventListener('click',()=>document.querySelector('nav').classList.remove('open')));
+</script>
+</body>
+</html>
